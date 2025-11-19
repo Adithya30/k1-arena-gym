@@ -1,0 +1,37 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* --- GLOBAL THEME SETTINGS --- */
+@layer base {
+  body {
+    /* Light Mode: Background Slate-50, Text Slate-900 
+       Dark Mode:  Background Slate-950, Text White
+    */
+    @apply bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-white transition-colors duration-300;
+  }
+}
+
+/* --- REUSABLE SHORTCUT CLASSES --- */
+@layer components {
+  /* 1. Standard Input Field (Works for Text, Number, Select, Date) */
+  .input-field {
+    @apply w-full p-3 rounded-xl outline-none transition-all border
+           bg-white border-slate-300 text-slate-900 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20
+           dark:bg-slate-800 dark:border-slate-700 dark:text-white dark:focus:border-blue-400;
+  }
+
+  /* 2. Card Container (White box in light mode, Dark box in dark mode) */
+  .card {
+    @apply p-8 rounded-2xl shadow-xl border backdrop-blur-sm
+           bg-white border-slate-200
+           dark:bg-slate-900/90 dark:border-slate-800;
+  }
+
+  /* 3. Primary Button (Blue Gradient) */
+  .btn-primary {
+    @apply w-full py-3 rounded-xl font-bold text-white shadow-lg transition-all active:scale-95
+           bg-gradient-to-r from-blue-600 to-blue-500 hover:from-blue-500 hover:to-blue-400
+           shadow-blue-500/30 dark:shadow-blue-900/40;
+  }
+}
